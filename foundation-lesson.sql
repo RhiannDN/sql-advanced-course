@@ -22,6 +22,7 @@ SELECT
 	, Tariff
 	, Ward
 	, Hospital
+	,AdmittedDate
 FROM
 	PatientStay;
 
@@ -35,6 +36,7 @@ SELECT
 	, p.Ward
 	, p.Tariff
 	, p.Hospital
+	,p.AdmittedDate
 FROM
 	PatientStay p;
 
@@ -49,7 +51,8 @@ SELECT
 	, ps.Ward
 	, ps.Tariff
 FROM
-	PatientStay ps;
+	PatientStay ps
+	where ps.Hospital IN ('Kingston', 'Oxleas');
 
 /*
 some alternative WHERE clauses.  Try these out
@@ -115,6 +118,7 @@ SELECT
 	, ps.AdmittedDate
 	-- See documentation for DATEADD at https://www.w3schools.com/sql/func_sqlserver_dateadd.asp
 	, DATEADD(WEEK, -2, ps.AdmittedDate) AS ReminderDate
+	, DATEDIFF(day, ps.AdmittedDate, ps.DischargeDate) AS DaysInHospital
 	, ps.Hospital
 	, ps.Ward
 	, ps.Tariff
